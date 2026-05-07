@@ -1,0 +1,7 @@
+{
+  "typescript.preferences.preferTypeOnlyImports": true,
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}

@@ -1,0 +1,40 @@
+# ----- Dependencies -----
+node_modules/
+
+# ----- Build Output -----
+dist/
+dist-ssr/
+
+# ----- Environment Variables -----
+# Never commit secrets. The .env.example is safe to commit.
+.env
+.env.local
+.env.*.local
+
+# ----- Editor & IDE -----
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ----- OS Generated -----
+.DS_Store
+Thumbs.db
+
+# ----- Test & Coverage -----
+coverage/
+test-results/
+playwright-report/
+
+# ----- Logs -----
+*.log
+npm-debug.log*
+
+# ----- TypeScript Cache -----
+*.tsbuildinfo
+
+# ----- Misc -----
+.test_file_ag
