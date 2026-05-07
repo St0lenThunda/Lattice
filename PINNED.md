@@ -1,7 +1,7 @@
 # 📌 Pinned Context
 
-> Last pinned: 2026-05-06T20:07 EST
-> Session: Tech debt scan verified — all four priority tiers (P0–P3) now represented. P0 gap identified: no git repository initialized.
+> Last pinned: 2026-05-06T20:16 EST
+> Session: P0 resolved — git repo initialized (`9d35f08`). Ready to execute P1 God Component decompositions.
 
 ---
 
@@ -13,12 +13,13 @@
 - Found 4+ dead exports in `LatticeEngine.ts` and `DrillEngine.ts`
 - Confirmed TSC passes clean (zero compile errors)
 - Confirmed zero TODO/FIXME/HACK markers in codebase
+- **Initialized git repository** — baseline commit `9d35f08` on `main`
 
 ---
 
 ## What's Next
 
-- [ ] [P0] **Initialize git repository** — No VCS = no rollback safety net. All planned P1 refactors (God Component decompositions) are high-risk without the ability to `git reset`. Run `git init && git add -A && git commit -m "chore: initial commit"` before any structural changes.
+- [x] [P0] **Initialize git repository** — ✅ Done. Baseline commit `9d35f08 chore: initial commit — baseline snapshot before refactoring` on `main`.
 - [ ] [P1] **Decompose `PoolTable.vue` (627 lines)** — Extract into: `useTableInteraction.ts`, `useShootingLine.ts`, `DrillOverlay.vue`, `TutorialCallouts.vue`, `ThreeRailPath.vue`
 - [ ] [P1] **Decompose `App.vue` (580 lines)** — Extract into: `useTutorial.ts`, `useDrill.ts`, `SidebarPanel.vue`
 - [ ] [P2] **Fix `calculateThreeRailPath` return type** (`any → Point[]`) in `LatticeEngine.ts:120`
@@ -34,7 +35,7 @@
 ## Known Issues
 - `AimingSystems.ts` is entirely scaffolded but disconnected from the UI — creates a false impression that the Diamond/Fractional systems are active
 - `PoolTable.vue` at 627 lines is the highest architectural risk and will compound with every new feature added to it
-- No git repository initialized — no commit history to reference. **Note:** `git init` fails from automated tools due to `com.apple.provenance` macOS security attribute on the directory. Must be run from a native terminal (Terminal.app or iTerm2) manually.
+- **macOS `com.apple.provenance`**: Vite/Vitest and other tools that write temp files to the project directory fail with `EPERM` when run from automated shells. Tests and dev server must be run from Terminal.app or iTerm2 directly.
 
 ---
 
